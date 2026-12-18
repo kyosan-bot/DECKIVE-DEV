@@ -1,4 +1,4 @@
-const CACHE='deckive-dev-shell-v110-dev1';
+const CACHE='deckive-dev-shell-v110-dev2';
 const ASSETS=['./','./index.html','./pwa.js','./manifest.webmanifest','./logo.webp','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:"reload"}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('deckive-dev-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
